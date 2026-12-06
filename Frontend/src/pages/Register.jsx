@@ -113,13 +113,13 @@ const Register = () => {
         alignItems: "flex-start",
         justifyContent: "center",
         px: 2,
-        pt: { xs: 2, sm: 4 },
+        pt: { xs: 6, sm: 10 },
         pb: 6,
         transition: "background 0.3s ease",
       }}
     >
       <Container maxWidth="sm">
-        <Stack sx={{ alignItems: "center" }} mb={1}>
+        <Stack sx={{ alignItems: "center", mb: 4 }}>
           <Box
             sx={{
               width: 48,
@@ -138,10 +138,10 @@ const Register = () => {
               Z
             </Typography>
           </Box>
-          <Typography variant="h4" fontWeight={700} letterSpacing="-0.02em">
+          <Typography variant="h4" sx={{ fontWeight: 700, letterSpacing: "-0.02em", textAlign: "center" }}>
             Create your account
           </Typography>
-          <Typography variant="body2" color="text.secondary" mt={0.5}>
+          <Typography variant="body2" color="text.secondary" sx={{ mt: 1, textAlign: "center" }}>
             Start syncing in seconds
           </Typography>
         </Stack>
@@ -161,7 +161,7 @@ const Register = () => {
                 : "rgba(255,255,255,0.07)",
             borderRadius: 3,
             p: { xs: 2, sm: 3 },
-            mt: 2,
+            mt: 0,
             boxShadow: (theme) =>
               theme.palette.mode === "light"
                 ? "0 8px 32px rgba(0,0,0,0.08)"

@@ -3,13 +3,12 @@
  */
 
 import { useEffect, useRef, useState, useCallback } from "react";
+import { rtcAPI } from "../services/api";
 
-const ICE_SERVERS = {
-  iceServers: [
-    { urls: "stun:stun.l.google.com:19302" },
-    { urls: "stun:stun1.l.google.com:19302" },
-  ],
-};
+// Used until the server sends its list (which can include a TURN relay).
+const DEFAULT_ICE_SERVERS = [
+  { urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"] },
+];
 
 const useWebRTC = (socket, roomCode, user) => {
   const [localStream, setLocalStream] = useState(null);
@@ -21,6 +20,7 @@ const useWebRTC = (socket, roomCode, user) => {
   const localStreamRef = useRef(null);
   const peerConnectionsRef = useRef({});
   const screenStreamRef = useRef(null);
+  const iceServersRef = useRef(DEFAULT_ICE_SERVERS);
 
   // Get camera + mic 
   const initLocalStream = useCallback(async () => {
@@ -52,7 +52,7 @@ const useWebRTC = (socket, roomCode, user) => {
 
   const createPeerConnection = useCallback(
     (targetSocketId, targetName) => {
-      const pc = new RTCPeerConnection(ICE_SERVERS);
+      const pc = new RTCPeerConnection({ iceServers: iceServersRef.current });
 
       // Send discovered network paths to the remote peer via socket
       pc.onicecandidate = (event) => {
@@ -78,8 +78,11 @@ const useWebRTC = (socket, roomCode, user) => {
         });
       };
 
+      // "disconnected" is often temporary (a network blip) and recovers by itself,
+      // so only drop the peer when ICE has really failed.
       pc.oniceconnectionstatechange = () => {
-        if (["disconnected", "failed"].includes(pc.iceConnectionState)) {
+        if (pc.iceConnectionState === "failed") {
+          console.warn(`Connection to ${targetName || targetSocketId} failed`);
           removePeer(targetSocketId);
         }
       };
@@ -213,16 +216,17 @@ const useWebRTC = (socket, roomCode, user) => {
     let mounted = true;
 
     const setup = async () => {
-      const stream = await initLocalStream();
+      const [stream] = await Promise.all([
+        initLocalStream(),
+        rtcAPI
+          .iceServers()
+          .then(({ data }) => {
+            if (data.iceServers?.length) iceServersRef.current = data.iceServers;
+          })
+          .catch(() => {}), // keep the STUN defaults
+      ]);
       if (!mounted || !stream) return;
 
-      socket.emit("join-room", {
-        roomId: roomCode,
-        userId: user._id,
-        name: user.name,
-      });
-
-      
       socket.on("room-participants", (participants) => {
         participants.forEach(({ socketId, name }) => {
           if (socketId !== socket.id) callPeer(socketId, name);
@@ -243,6 +247,17 @@ const useWebRTC = (socket, roomCode, user) => {
       socket.on("answer", handleAnswer);
       socket.on("ice-candidate", handleIceCandidate);
       socket.on("user-left", ({ socketId }) => removePeer(socketId));
+
+      // After a reconnect the socket has a new id and is no longer in the room on the
+      // server, so drop the old connections and join again. Everyone re-connects to us.
+      socket.on("connect", rejoin);
+
+      socket.emit("join-room", { roomId: roomCode });
+    };
+
+    const rejoin = () => {
+      Object.keys(peerConnectionsRef.current).forEach((id) => removePeer(id));
+      socket.emit("join-room", { roomId: roomCode });
     };
 
     setup();
@@ -256,6 +271,7 @@ const useWebRTC = (socket, roomCode, user) => {
       socket.off("answer");
       socket.off("ice-candidate");
       socket.off("user-left");
+      socket.off("connect", rejoin);
     };
     
   }, [socket, roomCode, user?._id]);

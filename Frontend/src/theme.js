@@ -31,7 +31,7 @@ export const getTheme = (mode) =>
         secondary: mode === "light" ? "#71717A" : "#A1A1AA",
       },
 
-      // divider is used for borders, separators — theme-aware
+      // divider is used for borders, separators, theme-aware
       divider: mode === "light" ? "#E4E4E7" : "#27272A",
 
       error: { main: "#EF4444" },

@@ -101,14 +101,14 @@ const Login = () => {
         alignItems: "flex-start",
         justifyContent: "center",
         px: 2,
-        pt: { xs: 6, sm: 12 },
+        pt: { xs: 6, sm: 10 },
         pb: 6,
         transition: "background 0.3s ease",
       }}
     >
       <Container maxWidth="sm">
         {/* Logo + heading */}
-        <Stack sx={{ alignItems: "center" }} mb={4}>
+        <Stack sx={{ alignItems: "center", mb: 4 }}>
           <Box
             sx={{
               width: 48,
@@ -123,10 +123,10 @@ const Login = () => {
           >
             <Typography sx={{ fontWeight: 800, fontSize: "1.5rem", color: "#fff" }}>Z</Typography>
           </Box>
-          <Typography variant="h4" fontWeight={700} letterSpacing="-0.02em">
+          <Typography variant="h4" sx={{ fontWeight: 700, letterSpacing: "-0.02em", textAlign: "center" }}>
             Welcome back
           </Typography>
-          <Typography variant="body2" color="text.secondary" mt={0.5}>
+          <Typography variant="body2" color="text.secondary" sx={{ mt: 1, textAlign: "center" }}>
             Sign in to your Zync account
           </Typography>
         </Stack>
@@ -147,7 +147,7 @@ const Login = () => {
                 : "rgba(255,255,255,0.07)",
             borderRadius: 3,
             p: { xs: 3, sm: 4 },
-            mt: 2,
+            mt: 0,
             boxShadow: (theme) =>
               theme.palette.mode === "light"
                 ? "0 8px 32px rgba(0,0,0,0.08)"

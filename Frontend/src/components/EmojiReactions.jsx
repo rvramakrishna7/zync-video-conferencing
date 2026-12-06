@@ -28,7 +28,7 @@ const EmojiReactions = ({ socket }) => {
   }, [socket]);
 
   return (
-    // Pointer-events none — reactions float over the video but don't block clicks
+    // Pointer-events none, reactions float over the video but don't block clicks
     <Box sx={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 100 }}>
       {reactions.map(({ id, emoji, name, xPos }) => (
         <Box

@@ -1,5 +1,5 @@
 /**
- * components/CallControls.jsx — Bottom control bar.
+ * components/CallControls.jsx: Bottom control bar.
  * Mic, Camera, Screen Share, Raise Hand, Reactions, End Call.
  */
 
@@ -95,7 +95,7 @@ const CallControls = ({
         borderTop: "1px solid rgba(255,255,255,0.07)",
       }}
     >
-      {/* Emoji picker — floats above the bar */}
+      {/* Emoji picker, floats above the bar */}
       {showReactions && (
         <Box
           sx={{
@@ -231,7 +231,7 @@ const CallControls = ({
         }}
       />
 
-      {/* End call — IconButton on mobile, full Button on desktop */}
+      {/* End call, IconButton on mobile, full Button on desktop */}
       <Box sx={{ display: { xs: "flex", sm: "none" } }}>
         <Tooltip title={isHost ? "End for all" : "Leave"} placement="top">
           <IconButton

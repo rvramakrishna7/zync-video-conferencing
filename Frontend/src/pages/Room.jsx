@@ -159,7 +159,7 @@ const Room = () => {
       try {
         await navigator.share({
           title: `Join ${room?.title || "Zync Meeting"}`,
-          text: `Join my Zync meeting — ${room?.title || roomCode}`,
+          text: `Join my Zync meeting: ${room?.title || roomCode}`,
           url: joinLink,
         });
       } catch {
@@ -184,7 +184,7 @@ const Room = () => {
   if (error) {
     return (
       <Box sx={{ display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", height: "100vh", bgcolor: "background.default", gap: 2 }}>
-        <Typography variant="h5" fontWeight={600}>{error}</Typography>
+        <Typography variant="h5" sx={{ fontWeight: 600 }}>{error}</Typography>
         <Typography color="text.secondary" variant="body2" sx={{ cursor: "pointer", "&:hover": { color: "primary.light" } }} onClick={() => navigate("/")}>
           ← Back to home
         </Typography>
@@ -195,15 +195,25 @@ const Room = () => {
   const isHost = room?.host?._id === user?._id || room?.host === user?._id;
 
   return (
-    <Box sx={{ height: "100vh", display: "flex", flexDirection: "column", bgcolor: "background.default", overflow: "hidden" }}>
+    <Box
+      sx={{
+        // 100dvh follows the visible area on phones, where 100vh includes the hidden browser bar.
+        height: "100vh",
+        "@supports (height: 100dvh)": { height: "100dvh" },
+        display: "flex",
+        flexDirection: "column",
+        bgcolor: "background.default",
+        overflow: "hidden",
+      }}
+    >
 
       {/* Top Bar */}
-      <Box sx={{ px: 3, py: 1.5, display: "flex", alignItems: "center", justifyContent: "space-between", borderBottom: "1px solid", borderColor: "divider" }}>
-        <Stack direction="row" sx={{ alignItems: "center" }} spacing={1.5}>
+      <Box sx={{ px: { xs: 2, sm: 3 }, py: 1.5, gap: 1.5, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "space-between", borderBottom: "1px solid", borderColor: "divider" }}>
+        <Stack direction="row" sx={{ alignItems: "center", minWidth: 0 }} spacing={1.5}>
           <Box sx={{ width: 28, height: 28, borderRadius: "8px", background: "linear-gradient(135deg, #7C3AED, #06B6D4)", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <Typography sx={{ fontWeight: 800, fontSize: "0.85rem", color: "#fff" }}>Z</Typography>
           </Box>
-          <Typography variant="subtitle2" fontWeight={700} color="text.secondary">
+          <Typography variant="subtitle2" color="text.secondary" noWrap sx={{ fontWeight: 700 }}>
             {room?.title || roomCode}
           </Typography>
           <Chip label={roomCode} size="small" sx={{ bgcolor: "rgba(255,255,255,0.06)", color: "text.secondary", fontSize: "0.7rem", fontFamily: "monospace", display: { xs: "none", sm: "flex" } }} />
@@ -213,7 +223,7 @@ const Room = () => {
         {raisedHands.length > 0 && (
           <Stack direction="row" sx={{ alignItems: "center" }} spacing={0.75}>
             <PanToolIcon sx={{ color: "warning.main", fontSize: 18 }} />
-            <Typography variant="caption" color="warning.main" fontWeight={600}>
+            <Typography variant="caption" color="warning.main" sx={{ fontWeight: 600 }}>
               {raisedHands[0]} raised hand
             </Typography>
           </Stack>
@@ -224,7 +234,7 @@ const Room = () => {
             {1 + peers.size} participant{1 + peers.size !== 1 ? "s" : ""}
           </Typography>
 
-          {/* Invite button — native share sheet on mobile, clipboard on desktop */}
+          {/* Invite button, native share sheet on mobile, clipboard on desktop */}
           <Tooltip title="Invite people" placement="bottom">
             <IconButton
               onClick={handleInvite}
@@ -242,11 +252,11 @@ const Room = () => {
                
               }}
             >
-              {/* Share icon — shown on mobile via Web Share API */}
+              {/* Share icon, shown on mobile via Web Share API */}
               <IosShareIcon sx={{ fontSize: 16, display: { xs: "block", sm: "none" } }} />
-              {/* Copy icon — shown on desktop */}
+              {/* Copy icon, shown on desktop */}
               <ContentCopyIcon sx={{ fontSize: 16, display: { xs: "none", sm: "block" } }} />
-              <Typography variant="caption" fontWeight={600} sx={{ fontSize: "0.75rem" }}>
+              <Typography variant="caption" sx={{ fontWeight: 600, fontSize: "0.75rem" }}>
                 Invite
               </Typography>
             </IconButton>
@@ -255,7 +265,7 @@ const Room = () => {
       </Box>
 
       {/* Main area: Video + Chat */}
-      <Box sx={{ flex: 1, display: "flex", overflow: "hidden" }}>
+      <Box sx={{ flex: 1, minHeight: 0, position: "relative", display: "flex", overflow: "hidden" }}>
 
         {/* Video grid fills available space */}
         <VideoGrid

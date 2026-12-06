@@ -38,12 +38,12 @@ const ProtectedRoute = ({ children }) => {
 const App = () => {
   return (
     <Routes>
-      {/* Public routes — anyone can access */}
+      {/* Public routes, anyone can access */}
       <Route path="/" element={<Landing />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
 
-      {/* Protected route — must be logged in */}
+      {/* Protected route, must be logged in */}
       <Route
         path="/room/:roomCode"
         element={
@@ -53,7 +53,7 @@ const App = () => {
         }
       />
 
-      {/* Catch-all — redirect unknown URLs to home */}
+      {/* Catch-all, redirect unknown URLs to home */}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

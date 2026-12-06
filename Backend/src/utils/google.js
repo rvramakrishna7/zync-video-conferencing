@@ -1,5 +1,5 @@
 /**
- * utils/google.js — Verifies a Google OAuth access token with Google itself.
+ * utils/google.js: Verifies a Google OAuth access token with Google itself.
  *
  * The browser signs in with Google and sends us only the access token. We never trust
  * an email or Google id sent by the browser: we ask Google who the token belongs to,

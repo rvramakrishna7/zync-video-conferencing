@@ -50,6 +50,12 @@ export const roomAPI = {
   end: (roomCode) => api.patch(`/rooms/${roomCode}/end`),
 };
 
+// WebRTC API
+
+export const rtcAPI = {
+  iceServers: () => api.get("/rtc/ice-servers"),
+};
+
 // User API 
 
 export const userAPI = {

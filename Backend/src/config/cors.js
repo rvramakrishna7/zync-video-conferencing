@@ -1,5 +1,5 @@
 /**
- * config/cors.js — One origin check shared by Express and Socket.IO.
+ * config/cors.js: One origin check shared by Express and Socket.IO.
  */
 
 // Vercel preview URLs for this account look like https://<name>-rvramakrishna7s-projects.vercel.app

@@ -261,3 +261,22 @@ test("socket uses the server-side identity, and chat only reaches joined members
 
   h.close(); g.close(); o.close();
 });
+
+// ── ICE servers ──────────────────────────────────────────────────────────────
+
+test("ICE servers need a login and include TURN only when configured", async () => {
+  const u = await User.create({ name: "U", email: "u@example.com", password: "secret123" });
+  assert.equal((await request(app).get("/api/rtc/ice-servers")).status, 401);
+
+  let res = await request(app).get("/api/rtc/ice-servers").set("Authorization", `Bearer ${tokenFor(u)}`);
+  assert.equal(res.status, 200);
+  assert.equal(res.body.iceServers.length, 1);
+
+  process.env.TURN_URLS = "turn:turn.example.com:80";
+  process.env.TURN_USERNAME = "user";
+  process.env.TURN_CREDENTIAL = "pass";
+  res = await request(app).get("/api/rtc/ice-servers").set("Authorization", `Bearer ${tokenFor(u)}`);
+  delete process.env.TURN_URLS; delete process.env.TURN_USERNAME; delete process.env.TURN_CREDENTIAL;
+  assert.equal(res.body.iceServers.length, 2);
+  assert.deepEqual(res.body.iceServers[1].urls, ["turn:turn.example.com:80"]);
+});
