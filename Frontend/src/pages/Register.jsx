@@ -45,19 +45,9 @@ const Register = () => {
       setGoogleLoading(true);
       setError("");
       try {
-        const profileRes = await fetch(
-          "https://www.googleapis.com/oauth2/v3/userinfo",
-          {
-            headers: { Authorization: `Bearer ${tokenResponse.access_token}` },
-          },
-        );
-        const profile = await profileRes.json();
-
+        // Send only Google's access token. The server asks Google who it belongs to.
         const { data } = await authAPI.googleAuth({
-          googleId: profile.sub,
-          email: profile.email,
-          name: profile.name,
-          avatar: profile.picture,
+          accessToken: tokenResponse.access_token,
         });
 
         login(data.token, data.user);

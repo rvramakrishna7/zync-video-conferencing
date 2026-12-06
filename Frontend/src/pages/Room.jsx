@@ -87,8 +87,9 @@ const Room = () => {
       }, 30000);
     });
 
-    socket.on("hand-lowered", ({ userId }) => {
-      setRaisedHands((prev) => prev.slice(1));
+    socket.on("hand-lowered", ({ name }) => {
+      // Remove the person who lowered their hand, not whoever raised first.
+      setRaisedHands((prev) => prev.filter((n) => n !== name));
     });
 
     return () => {

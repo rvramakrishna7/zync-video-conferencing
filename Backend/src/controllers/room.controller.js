@@ -4,6 +4,7 @@
 
 import Room from "../models/Room.model.js";
 import User from "../models/User.model.js";
+import { findRoomByCode } from "../utils/roomCode.js";
 
 // CREATE ROOM 
 
@@ -47,9 +48,8 @@ export const createRoom = async (req, res, next) => {
 
 export const getRoom = async (req, res, next) => {
   try {
-    const room = await Room.findOne({ roomCode: { $regex: new RegExp(`^${req.params.roomCode}$`, "i") } })
-      .populate("host", "name avatar") 
-      .select("-chatLog -summary"); 
+    const query = findRoomByCode(req.params.roomCode);
+    const room = query && (await query.populate("host", "name avatar").select("-chatLog -summary"));
 
     if (!room) {
       return res.status(404).json({ success: false, message: "Room not found" });
@@ -73,7 +73,7 @@ export const getRoom = async (req, res, next) => {
 export const joinRoom = async (req, res, next) => {
   try {
     const { name } = req.body;
-    const room = await Room.findOne({ roomCode: { $regex: new RegExp(`^${req.params.roomCode}$`, "i") } })
+    const room = await findRoomByCode(req.params.roomCode);
 
     if (!room) {
       return res.status(404).json({ success: false, message: "Room not found" });
@@ -117,7 +117,7 @@ export const joinRoom = async (req, res, next) => {
 
 export const endRoom = async (req, res, next) => {
   try {
-    const room = await Room.findOne({ roomCode: { $regex: new RegExp(`^${req.params.roomCode}$`, "i") } })
+    const room = await findRoomByCode(req.params.roomCode);
 
     if (!room) {
       return res.status(404).json({ success: false, message: "Room not found" });
