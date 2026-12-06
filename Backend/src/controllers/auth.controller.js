@@ -5,6 +5,7 @@
 
 import jwt from "jsonwebtoken";
 import User from "../models/User.model.js";
+import { verifyGoogleAccessToken } from "../utils/google.js";
 
 //  Helper: Generate JWT 
 
@@ -39,8 +40,14 @@ export const register = async (req, res, next) => {
   try {
     const { name, email, password } = req.body;
 
-  
-    
+    // Only plain strings: an object like { "$ne": null } would become a MongoDB operator.
+    if ([name, email, password].some((v) => typeof v !== "string")) {
+      return res.status(400).json({
+        success: false,
+        message: "Please provide name, email and password",
+      });
+    }
+
     const existingUser = await User.findOne({ email });
     if (existingUser) {
       return res.status(409).json({
@@ -64,7 +71,8 @@ export const login = async (req, res, next) => {
   try {
     const { email, password } = req.body;
 
-    if (!email || !password) {
+    // Only plain strings: an object like { "$ne": null } would become a MongoDB operator.
+    if (typeof email !== "string" || typeof password !== "string" || !email || !password) {
       return res.status(400).json({
         success: false,
         message: "Please provide email and password",
@@ -107,20 +115,22 @@ export const login = async (req, res, next) => {
 
 export const googleAuth = async (req, res, next) => {
   try {
-    const { googleId, email, name, avatar } = req.body;
+    // Identity comes only from Google. Any googleId or email in the body is ignored.
+    const profile = await verifyGoogleAccessToken(req.body?.accessToken);
 
-    if (!googleId || !email) {
-      return res.status(400).json({
+    if (!profile) {
+      return res.status(401).json({
         success: false,
-        message: "Google authentication data is incomplete",
+        message: "Google sign-in could not be verified",
       });
     }
 
-    
+    const { googleId, email, name, avatar } = profile;
+
     let user = await User.findOne({ $or: [{ googleId }, { email }] });
 
     if (user) {
-     
+      // Google has verified this email, so it is safe to link it to an existing account.
       if (!user.googleId) {
         user.googleId = googleId;
         user.authProvider = "google";
@@ -128,14 +138,12 @@ export const googleAuth = async (req, res, next) => {
         await user.save();
       }
     } else {
-     
       user = await User.create({
         name,
         email,
         avatar,
         googleId,
         authProvider: "google",
-      
       });
     }
 

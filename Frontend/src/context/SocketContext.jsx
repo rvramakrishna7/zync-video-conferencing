@@ -15,31 +15,39 @@ export const SocketProvider = ({ children }) => {
   const [isConnected, setIsConnected] = useState(false);
 
   useEffect(() => {
-    
+    // The server only accepts logged-in sockets, so connect once we have a user
+    // and reconnect when the user changes (login, logout, switch account).
+    if (!user) return;
+
     const socket = io(import.meta.env.VITE_SOCKET_URL || "http://localhost:5000", {
       autoConnect: true,
-      reconnectionAttempts: 5,      
-      reconnectionDelay: 1000,      
+      reconnectionAttempts: 5,
+      reconnectionDelay: 1000,
+      // Read on every connection attempt, so a refreshed token is picked up.
+      auth: (cb) => cb({ token: localStorage.getItem("zync_token") }),
     });
 
     socketRef.current = socket;
 
     // Built-in socket.io events
     socket.on("connect", () => {
-      console.log("🔌 Socket connected:", socket.id);
       setIsConnected(true);
     });
 
     socket.on("disconnect", () => {
-      console.log("❌ Socket disconnected");
       setIsConnected(false);
     });
 
-   
+    socket.on("connect_error", (err) => {
+      console.error("Socket connection failed:", err.message);
+    });
+
     return () => {
       socket.disconnect();
+      socketRef.current = null;
+      setIsConnected(false);
     };
-  }, []); 
+  }, [user?._id]);
 
   return (
     <SocketContext.Provider value={{ socket: socketRef.current, isConnected }}>

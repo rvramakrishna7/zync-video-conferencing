@@ -50,6 +50,16 @@ npm install
 npm run dev
 ```
 
+### Tests
+```bash
+# Backend security tests need a local MongoDB, for example:
+docker run -d -p 27017:27017 mongo:7
+cd Backend && npm test
+cd Frontend && npm test
+```
+
+Google sign-in needs `GOOGLE_CLIENT_ID` in the backend `.env`: the server checks every Google token with Google and rejects tokens issued to any other client id.
+
 ### Frontend
 ```bash
 cd Frontend
