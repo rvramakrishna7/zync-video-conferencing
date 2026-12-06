@@ -76,12 +76,17 @@ const ChatSidebar = ({ socket, roomCode, user, onClose, hidden  }) => {
   return (
     <Box
       sx={{
-        width: 320,
+        // Phones: the chat covers the video area. Larger screens: a 320px side panel.
+        position: { xs: "absolute", sm: "relative" },
+        inset: { xs: 0, sm: "auto" },
+        zIndex: { xs: 2, sm: "auto" },
+        width: { xs: "100%", sm: 320 },
+        flexShrink: 0,
         height: "100%",
-        display: hidden ? "none" : "flex", 
+        display: hidden ? "none" : "flex",
         flexDirection: "column",
         bgcolor: "background.paper",
-        borderLeft: "1px solid",
+        borderLeft: { xs: "none", sm: "1px solid" },
         borderColor: "divider",
       }}
     >
@@ -97,7 +102,7 @@ const ChatSidebar = ({ socket, roomCode, user, onClose, hidden  }) => {
           borderColor: "divider",
         }}
       >
-        <Typography variant="subtitle1" fontWeight={700}>
+        <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
           In-call messages
         </Typography>
         <IconButton
@@ -198,7 +203,7 @@ const ChatSidebar = ({ socket, roomCode, user, onClose, hidden  }) => {
           );
         })}
 
-        {/* Invisible anchor — we scroll here on new messages */}
+        {/* Invisible anchor, we scroll here on new messages */}
         <div ref={bottomRef} />
       </Box>
 

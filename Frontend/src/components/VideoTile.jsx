@@ -25,7 +25,7 @@ const VideoTile = ({ stream, name, isMuted = false, isLocal = false, isCamOff = 
       sx={{
         position: "relative",
         width: "100%",
-        paddingBottom: "56.25%", // 16:9 ratio: padding-bottom % is relative to WIDTH
+        height: "100%",
         borderRadius: 3,
         overflow: "hidden",
         background: "#0D0D14",
@@ -43,12 +43,12 @@ const VideoTile = ({ stream, name, isMuted = false, isLocal = false, isCamOff = 
           width: "100%",
           height: "100%",
           objectFit: "cover",
-          transform: isLocal ? "scaleX(-1)" : "none", // mirror local — feels natural
+          transform: isLocal ? "scaleX(-1)" : "none", // mirror local, feels natural
           display: isCamOff ? "none" : "block",
         }}
       />
 
-      {/* Camera off state — show avatar initial */}
+      {/* Camera off state, show avatar initial */}
       {(isCamOff || !stream) && (
         <Box
           sx={{

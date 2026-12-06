@@ -1,5 +1,5 @@
 /**
- * room.controller.js — Create, join, fetch, and end meeting rooms.
+ * room.controller.js: Create, join, fetch, and end meeting rooms.
  */
 
 import Room from "../models/Room.model.js";

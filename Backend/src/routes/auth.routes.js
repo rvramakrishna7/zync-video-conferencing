@@ -25,7 +25,7 @@ const authLimiter = rateLimit({
   message: { success: false, message: "Too many attempts. Please try again in a few minutes." },
 });
 
-// Public routes — no auth required
+// Public routes, no auth required
 router.post("/register", authLimiter, register);
 router.post("/login", authLimiter, login);
 router.post("/google", authLimiter, googleAuth);

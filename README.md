@@ -1,4 +1,4 @@
-# Zync — Real-time Video Conferencing
+# Zync: Real-time Video Conferencing
 
 A full-stack video conferencing application built with WebRTC, Socket.IO, and AI-powered meeting summaries.
 
@@ -88,4 +88,4 @@ Zync/
 └── services/
 
 ## 👨‍💻 Author
-Ramakrishna — https://www.linkedin.com/in/rvramakrishna/
+Ramakrishna: https://www.linkedin.com/in/rvramakrishna/

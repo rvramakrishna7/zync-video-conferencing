@@ -1,5 +1,5 @@
 /**
- * app.js — The entry point of the entire backend.
+ * app.js: The entry point of the entire backend.
  */
 
 import "dotenv/config"; // Loads .env variables into process.env

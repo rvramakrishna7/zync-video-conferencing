@@ -1,7 +1,7 @@
 {
   "name": "zync-backend",
   "version": "1.0.0",
-  "description": "Zync video conferencing backend — WebRTC signaling, REST API, AI summaries",
+  "description": "Zync video conferencing backend: WebRTC signaling, REST API, AI summaries",
   "license": "ISC",
   "author": "ramakrishna",
   "type": "module",

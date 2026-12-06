@@ -97,7 +97,7 @@ const MeetingSummary = ({ open, roomCode, chatLog, duration, onClose }) => {
             <AutoAwesomeIcon sx={{ fontSize: 18, color: "#fff" }} />
           </Box>
           <Box>
-            <Typography variant="h6" fontWeight={700}>
+            <Typography variant="h6" sx={{ fontWeight: 700 }}>
               Meeting Summary
             </Typography>
            <Typography variant="caption" color="text.secondary">
@@ -112,7 +112,7 @@ const MeetingSummary = ({ open, roomCode, chatLog, duration, onClose }) => {
       <DialogContent sx={{ py: 3 }}>
         {/* Stats row */}
         {duration && (
-          <Stack direction="row" spacing={1} mb={3} flexWrap="wrap" gap={1}>
+          <Stack direction="row" sx={{ mb: 3, flexWrap: "wrap", gap: 1 }}>
             <Chip
               label={`Duration: ${formatDuration(duration)}`}
               size="small"

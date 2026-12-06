@@ -141,8 +141,9 @@ const Landing = () => {
       <Box
         component="nav"
         sx={{
-          px: { xs: 3, md: 6 },
-          py: 2.5,
+          px: { xs: 2, sm: 3, md: 6 },
+          py: { xs: 2, sm: 2.5 },
+          gap: 1,
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
@@ -178,8 +179,8 @@ const Landing = () => {
         </Stack>
 
         {/* Nav actions */}
-        <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
-          {/* Theme toggle — sun for light mode, moon for dark mode */}
+        <Stack direction="row" spacing={{ xs: 1, sm: 1.5 }} sx={{ alignItems: "center" }}>
+          {/* Theme toggle, sun for light mode, moon for dark mode */}
           <IconButton
             onClick={toggleMode}
             size="small"
@@ -212,7 +213,12 @@ const Landing = () => {
                 size="small"
                 startIcon={<LogoutIcon />}
                 onClick={logout}
+                aria-label="Sign out"
                 sx={{
+                  // Icon only on phones, so the navbar fits on one line.
+                  minWidth: { xs: 0, sm: 64 },
+                  px: { xs: 1, sm: 1.5 },
+                  "& .MuiButton-startIcon": { mr: { xs: 0, sm: 1 }, ml: { xs: 0, sm: -0.5 } },
                   borderColor: "divider",
                   color: "text.secondary",
                   "&:hover": {
@@ -222,7 +228,9 @@ const Landing = () => {
                   },
                 }}
               >
-                Sign out
+                <Box component="span" sx={{ display: { xs: "none", sm: "inline" } }}>
+                  Sign out
+                </Box>
               </Button>
             </>
           ) : (
@@ -284,12 +292,13 @@ const Landing = () => {
             lineHeight: 1.1,
             mb: 3,
             letterSpacing: "-0.03em",
-            minHeight: { xs: "4.5rem", md: "3.5rem" }, 
+            // Phones: the typed phrase sits on its own line, so the heading never jumps.
+            minHeight: { xs: "4.5rem", md: "3.5rem" },
             display: "flex",
+            flexDirection: { xs: "column", sm: "row" },
             alignItems: "center",
             justifyContent: "center",
-            flexWrap: { xs: "wrap", sm: "nowrap" }, 
-            whiteSpace: { xs: "normal", sm: "nowrap" }, 
+            whiteSpace: "nowrap",
           }}
         >
           Video calls that
@@ -300,7 +309,8 @@ const Landing = () => {
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
               display: "inline-block",
-              ml: "0.28em", 
+              ml: { xs: 0, sm: "0.28em" },
+              minHeight: "1.1em",
             }}
           >
             {displayed}
@@ -374,7 +384,7 @@ const Landing = () => {
               {error}
             </Alert>
           )}
-          {/* Single row — Start meeting | or | code input + Join */}
+          {/* Single row, Start meeting | or | code input + Join */}
           {/* Desktop: single row. Mobile: stacked */}
           <Stack
             direction={{ xs: "column", sm: "row" }}
@@ -416,7 +426,7 @@ const Landing = () => {
               or
             </Typography>
 
-            {/* Room code input — takes all remaining space */}
+            {/* Room code input, takes all remaining space */}
             <TextField
               placeholder="Enter room code"
               value={roomCode}
@@ -481,7 +491,7 @@ const Landing = () => {
                 </Typography>
               </Stack>
 
-              {/* Vertical divider — only between items on desktop */}
+              {/* Vertical divider, only between items on desktop */}
               {index < arr.length - 1 && (
                 <Box
                   sx={{

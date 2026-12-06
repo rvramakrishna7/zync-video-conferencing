@@ -1,5 +1,5 @@
 /**
- * signaling.js — The WebRTC Signaling Server
+ * signaling.js: The WebRTC Signaling Server
  *
  * Every socket must log in with the same JWT as the REST API. Who you are comes from
  * that token (socket.data.user), never from the event payload, and every room event

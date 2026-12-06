@@ -1,5 +1,5 @@
 /**
- * utils/roomCode.js — Safe room lookup by code.
+ * utils/roomCode.js: Safe room lookup by code.
  */
 
 import Room from "../models/Room.model.js";

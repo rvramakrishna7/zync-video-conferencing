@@ -1,5 +1,5 @@
 /**
- * src/app.js — Builds the Express app, HTTP server and Socket.IO server.
+ * src/app.js: Builds the Express app, HTTP server and Socket.IO server.
  * Kept separate from app.js so tests can create the app without starting it.
  */
 
@@ -14,6 +14,7 @@ import { initSocket } from "./socket/signaling.js";
 import authRoutes from "./routes/auth.routes.js";
 import roomRoutes from "./routes/room.routes.js";
 import userRoutes from "./routes/user.routes.js";
+import rtcRoutes from "./routes/rtc.routes.js";
 
 export const createApp = () => {
   // ─── App Setup ────────────────────────────────────────────────────────────────
@@ -46,6 +47,7 @@ export const createApp = () => {
   app.use("/api/auth", authRoutes);
   app.use("/api/rooms", roomRoutes);
   app.use("/api/users", userRoutes);
+  app.use("/api/rtc", rtcRoutes);
 
   // ─── 404 Handler ─────────────────────────────────────────────────────────────
 
